@@ -1521,3 +1521,49 @@ body.is-planner-resizing * { cursor: ns-resize !important; user-select: none; -w
 /* Checkbox row (repeat form: one task per day) */
 .check-line { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 600; line-height: 1.4; }
 .check-line input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--brand); flex: none; }
+
+
+/* ==========================================================
+   MARKS ANALYSIS (Step 3: entry form + results table)
+   ========================================================== */
+#marks-root { display: grid; gap: 16px; min-width: 0; }
+#marks-root > * { min-width: 0; }
+.marks-state { padding: 40px 20px; text-align: center; color: var(--ink-2); }
+.marks-banner { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); font-size: 0.9rem; }
+.marks-banner > span { flex: 1; min-width: 0; }
+.marks-banner.is-error { background: var(--danger-bg); border-color: var(--danger); color: var(--ink); }
+.marks-banner.is-error > i { color: var(--danger); }
+.marks-banner.is-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--ink); }
+.marks-banner.is-warn > i { color: var(--warn); }
+.marks-count { font-size: 0.8rem; font-weight: 700; color: var(--ink-3); margin-left: 6px; }
+.marks-table-wrap { overflow-x: auto; }
+.marks-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 640px; }
+.marks-table th { text-align: left; font-size: 0.76rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.marks-table td { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.marks-table tbody tr:last-child td { border-bottom: 0; }
+.marks-table .marks-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.marks-table .marks-pct { font-weight: 800; }
+.marks-table .marks-actions { white-space: nowrap; text-align: right; }
+.marks-note { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--ink-3); }
+.marks-pending { font-size: 0.7rem; font-weight: 700; color: var(--warn); background: var(--warn-bg); padding: 2px 6px; border-radius: 6px; margin-left: 4px; }
+.marks-subject { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; background: var(--other-bg); color: var(--other-ink); }
+.marks-subj-maths { background: var(--maths-bg); color: var(--maths-ink); }
+.marks-subj-phys { background: var(--phys-bg); color: var(--phys-ink); }
+.marks-subj-chem { background: var(--chem-bg); color: var(--chem-ink); }
+.marks-preview { margin: 0 0 14px; color: var(--ink-2); font-size: 0.92rem; }
+.marks-preview strong { color: var(--ink); font-family: var(--font-display); font-size: 1.1rem; }
+.marks-form-error { margin: 0 0 12px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--danger-bg); color: var(--danger); font-weight: 600; font-size: 0.88rem; }
+.marks-form-error[hidden] { display: none; }
+textarea.input { height: auto; min-height: 64px; padding-top: 10px; resize: vertical; }
+@media (max-width: 699px) { .marks-banner { flex-wrap: wrap; } #marks-add-btn { align-self: flex-start; } }
+
+/* Marks: part-by-part entry + wider table */
+.marks-parts { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px 8px; margin: 0 0 14px; min-width: 0; }
+.marks-parts legend { font-size: 0.9rem; font-weight: 700; padding: 0 6px; }
+.marks-parts-help { margin: 0 0 10px; font-size: 0.82rem; color: var(--ink-3); }
+.marks-part-head, .marks-part-row { display: grid; grid-template-columns: 92px 1fr 1fr; gap: 10px; align-items: center; }
+.marks-part-head { font-size: 0.76rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.marks-part-row { margin-bottom: 10px; }
+.marks-part-row label { font-weight: 700; font-size: 0.9rem; }
+.marks-table { min-width: 860px; }
+.marks-more { margin-top: 10px; }
